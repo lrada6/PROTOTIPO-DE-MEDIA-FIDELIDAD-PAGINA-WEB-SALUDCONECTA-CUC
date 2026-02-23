@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SALUDCONECTA CUC</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+    <div class="logo">CUC</div>
+    <h1>SaludConecta</h1>
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+<div id="loginSection" class="card">
+    <h2>Inicio de Sesión</h2>
+    <input type="email" id="loginCorreo" placeholder="Correo institucional">
+    <input type="password" id="loginPassword" placeholder="Contraseña">
+    <button onclick="login()">Ingresar</button>
+    <p>¿No tienes cuenta? <button onclick="mostrarRegistro()">Registrarse</button></p>
+    <div id="mensajeLogin" class="resultado"></div>
+</div>
+
+<!-- REGISTRO -->
+<div id="registroSection" class="card oculto">
+    <h2>Registro</h2>
+    <input type="text" id="regNombre" placeholder="Nombre completo">
+    <input type="email" id="regCorreo" placeholder="Correo institucional">
+    <input type="password" id="regPassword" placeholder="Contraseña">
+    <button onclick="registrar()">Crear Cuenta</button>
+    <div id="mensajeRegistro" class="resultado"></div>
+</div>
+
+<!-- PLATAFORMA -->
+<div id="plataforma" class="oculto">
+
+    <div class="card">
+        <button class="logout" onclick="logout()">Cerrar Sesión</button>
+        <h2>Bienvenido a SaludConecta</h2>
+        <p>Plataforma institucional de apoyo en bienestar emocional universitario.</p>
+    </div>
+
+    <!-- TEST -->
+    <div class="card">
+        <h2>Evaluación Integral de Salud Mental</h2>
+
+        <p>1. Me he sentido ansioso esta semana.</p>
+        <select class="pregunta">
+            <option value="0">Nunca</option>
+            <option value="1">Algunas veces</option>
+            <option value="2">Frecuentemente</option>
+            <option value="3">Casi siempre</option>
+        </select>
+
+        <p>2. He tenido dificultades para dormir.</p>
+        <select class="pregunta">
+            <option value="0">Nunca</option>
+            <option value="1">Algunas veces</option>
+            <option value="2">Frecuentemente</option>
+            <option value="3">Casi siempre</option>
+        </select>
+
+        <p>3. Me siento desmotivado académicamente.</p>
+        <select class="pregunta">
+            <option value="0">Nunca</option>
+            <option value="1">Algunas veces</option>
+            <option value="2">Frecuentemente</option>
+            <option value="3">Casi siempre</option>
+        </select>
+
+        <p>4. He sentido tristeza persistente.</p>
+        <select class="pregunta">
+            <option value="0">Nunca</option>
+            <option value="1">Algunas veces</option>
+            <option value="2">Frecuentemente</option>
+            <option value="3">Casi siempre</option>
+        </select>
+
+        <p>5. Me siento sobrecargado emocionalmente.</p>
+        <select class="pregunta">
+            <option value="0">Nunca</option>
+            <option value="1">Algunas veces</option>
+            <option value="2">Frecuentemente</option>
+            <option value="3">Casi siempre</option>
+        </select>
+
+        <button onclick="evaluar()">Mostrar Resultado Profesional</button>
+        <div id="resultado" class="resultado"></div>
+    </div>
+
+    <!-- AGENDAR CITA -->
+    <div class="card">
+        <h2>Agendar Cita Psicológica</h2>
+        <label>Fecha:</label>
+        <input type="date" id="fechaCita">
+
+        <label>Horario:</label>
+        <select id="horaCita">
+            <option>8:00 AM</option>
+            <option>10:00 AM</option>
+            <option>2:00 PM</option>
+            <option>4:00 PM</option>
+        </select>
+
+        <button onclick="agendarCita()">Confirmar Cita</button>
+        <div id="mensajeCita" class="resultado"></div>
+    </div>
+
+    <!-- RECURSOS -->
+    <div class="card">
+        <h2>Recursos Didácticos y Educativos</h2>
+
+        <p><strong>Guía para manejo del estrés académico:</strong> Técnicas de planificación, priorización de tareas y pausas activas.</p>
+
+        <p><strong>Técnicas de respiración consciente:</strong> Método 4-7-8 para regulación del sistema nervioso.</p>
+
+        <p><strong>Higiene del sueño:</strong> Rutinas nocturnas saludables y reducción del uso de pantallas.</p>
+
+        <p><strong>Regulación emocional:</strong> Identificación de pensamientos automáticos y reestructuración cognitiva básica.</p>
+
+        <p><strong>Canales institucionales de apoyo:</strong> Servicio de orientación psicológica universitaria.</p>
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+let usuarioGuardado = null;
+
+function mostrarRegistro(){
+    document.getElementById("registroSection").classList.remove("oculto");
+}
+
+function registrar(){
+    let nombre = regNombre.value;
+    let correo = regCorreo.value;
+    let password = regPassword.value;
+
+    if(nombre === "" || correo === "" || password === ""){
+        mensajeRegistro.innerHTML = "Complete todos los campos.";
+        return;
+    }
+
+    mensajeRegistro.innerHTML = "Guardando en base de datos institucional...";
+
+    setTimeout(()=>{
+        usuarioGuardado = {correo, password};
+        mensajeRegistro.innerHTML = "Registro exitoso.";
+    },1500);
+}
+
+function login(){
+    if(usuarioGuardado &&
+       loginCorreo.value === usuarioGuardado.correo &&
+       loginPassword.value === usuarioGuardado.password){
+
+        loginSection.classList.add("oculto");
+        registroSection.classList.add("oculto");
+        plataforma.classList.remove("oculto");
+    }else{
+        mensajeLogin.innerHTML = "Credenciales incorrectas.";
+    }
+}
+
+function logout(){
+    plataforma.classList.add("oculto");
+    loginSection.classList.remove("oculto");
+}
+
+function evaluar(){
+    let preguntas = document.querySelectorAll(".pregunta");
+    let total = 0;
+
+    preguntas.forEach(p=>{
+        total += parseInt(p.value);
+    });
+
+    let resultado = document.getElementById("resultado");
+
+    if(total <= 4){
+        resultado.innerHTML =
+        "Resultado: Nivel Bajo de riesgo emocional.<br><br>"+
+        "Interpretación profesional: Presenta indicadores adecuados de bienestar psicológico.<br>"+
+        "Recomendación: Mantenga hábitos saludables y revise los recursos educativos como prevención.";
+    }
+    else if(total <= 8){
+        resultado.innerHTML =
+        "Resultado: Nivel Moderado de afectación emocional.<br><br>"+
+        "Interpretación profesional: Existen signos de estrés académico o sobrecarga emocional.<br>"+
+        "Recomendación: Aplicar técnicas de regulación emocional y considerar agendar una cita preventiva.";
+    }
+    else{
+        resultado.innerHTML =
+        "Resultado: Nivel Alto de riesgo emocional.<br><br>"+
+        "Interpretación profesional: Se observan síntomas persistentes que pueden requerir intervención profesional.<br>"+
+        "Recomendación: Se sugiere agendar una cita psicológica institucional lo antes posible.";
+    }
+}
+
+function agendarCita(){
+    let fecha = fechaCita.value;
+    let hora = horaCita.value;
+
+    if(fecha === ""){
+        mensajeCita.innerHTML = "Debe seleccionar una fecha.";
+        return;
+    }
+
+    mensajeCita.innerHTML = "Procesando solicitud...";
+
+    setTimeout(()=>{
+        mensajeCita.innerHTML =
+        "Cita confirmada para el " + fecha +
+        " a las " + hora +
+        ". Recibirá confirmación por correo institucional.";
+    },1500);
+}
+
+</script>
+
+</body>
+</html>

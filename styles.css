@@ -1,0 +1,92 @@
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:#f4f4f4;
+}
+
+/* Fondo animado */
+body::before{
+    content:"🧠 ❤️ 💬 📚 🧘 🧠 ❤️ 💬";
+    position:fixed;
+    font-size:70px;
+    opacity:0.04;
+    width:200%;
+    animation:mover 25s linear infinite;
+}
+
+@keyframes mover{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+}
+
+header{
+    background:#C8102E;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+.logo{
+    font-size:45px;
+    font-weight:bold;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:auto;
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    margin:20px 0;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#C8102E;
+    color:white;
+    border:none;
+    padding:12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#9e0e23;
+}
+
+.resultado{
+    margin-top:15px;
+    font-weight:bold;
+    line-height:1.5;
+}
+
+.oculto{
+    display:none;
+}
+
+.logout{
+    float:right;
+    background:white;
+    color:#C8102E;
+    border:2px solid white;
+    padding:6px 12px;
+    border-radius:6px;
+}
+
+.logout:hover{
+    background:#f2f2f2;
+}
